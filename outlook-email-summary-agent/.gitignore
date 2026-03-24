@@ -1,0 +1,16 @@
+# Token storage (contains secrets)
+users/
+
+# Environment files
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,33 @@
+name: Daily Email Summary
+
+on:
+  schedule:
+    # Run at 6:15 AM UTC daily — adjust to your timezone
+    - cron: '15 6 * * *'
+  workflow_dispatch: # Allow manual trigger for testing
+
+jobs:
+  send-summaries:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run email summary agent
+        env:
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          USER_TOKENS: ${{ secrets.USER_TOKENS }}
+          RUN_MODE: github_secrets
+        run: python -m src.agent
